@@ -87,6 +87,15 @@ a:hover{text-decoration:underline;}
 .kpi-card .value small{font-size:12px;font-weight:500;color:var(--text-dim);}
 .kpi-card.good .value{color:var(--good);}
 .kpi-card.accent .value{color:var(--accent);}
+.fuel-head{display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;}
+.fuel-head h3{font-size:13.5px;margin:0;color:var(--text-dim);font-weight:600;}
+.fuel-head span{font-size:11.5px;color:var(--text-dim2);}
+.fuel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px;}
+.fuel-grid .mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--border);}
+.fuel-grid .mm div{font-size:11.5px;color:var(--text-dim);min-width:0;}
+.fuel-grid .mm b{display:block;font-size:14px;color:var(--text);}
 .charts-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:16px;margin-bottom:22px;}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;
@@ -137,6 +146,12 @@ tr.foot-row.sum-grand td{color:var(--accent);border-top:2px solid var(--accent);
 .tooltip-box.show{opacity:1;}
 .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);
   font-size:11.5px;color:var(--text-dim2);}
+details.foot summary{cursor:pointer;font-weight:700;list-style:none;display:flex;
+  align-items:center;gap:6px;padding:6px 0;width:max-content;}
+details.foot summary::-webkit-details-marker{display:none;}
+details.foot summary svg{width:13px;height:13px;transition:transform .15s;}
+details.foot[open] summary svg{transform:rotate(180deg);}
+details.foot summary:hover{color:var(--text);}
 .foot ol{margin:6px 0 0;padding-left:18px;}
 .foot li{margin-bottom:4px;}
 @media (max-width:980px){
@@ -146,6 +161,7 @@ tr.foot-row.sum-grand td{color:var(--accent);border-top:2px solid var(--accent);
 @media (max-width:720px){
   .wrap{padding:0 12px 48px;}
   .kpi-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .fuel-grid{grid-template-columns:minmax(0,1fr);gap:10px;}
   .kpi-card{padding:12px 12px 10px;}
   .kpi-card .value{font-size:17px;}
   table.data{min-width:0;}
@@ -204,6 +220,9 @@ tr.foot-row.sum-grand td{color:var(--accent);border-top:2px solid var(--accent);
         <div class="value" id="kpiGrand">-</div></div>
     </div>
 
+    <div class="fuel-head"><h3>2026년 연간 유류 단가 · 환율</h3><span>2026년 MEGA PASSION 유류 공급 건별 단순 평균</span></div>
+    <div class="fuel-grid" id="fuelGrid"></div>
+
     <div class="charts-row">
       <div class="panel">
         <h3>항차별 유류 사용량 및 절감량 <span style="font-weight:400;color:var(--text-dim2)">(기준 173.7톤 대비 누적)</span></h3>
@@ -256,14 +275,14 @@ tr.foot-row.sum-grand td{color:var(--accent);border-top:2px solid var(--accent);
       </div>
     </div>
 
-    <div class="foot">
-      <strong>데이터 출처</strong>
+    <details class="foot">
+      <summary>데이터 출처<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
       <ol>
         <li>Megaline/Interex Megaline 내부 관리용 Google Sheets — <a href="https://docs.google.com/spreadsheets/d/1EtHLG6M5V5DbQOSeYUPsE0S4DcdtyFvp27-_cDxTtdg/edit" target="_blank" rel="noopener">MEGA PASSION 유류 소모량 분석 (Summary 탭)</a></li>
         <li>항해 기준 유류량 173.7톤/항차 대비 절감량 산정, 성과량 = 절감량 × 50%</li>
-        <li>기정산 내역: Voy 63~70 (2026-06-22 정산, 299,111,224원) / Voy 71·74~77 (2026-09-16 정산, 154,300,235원) / Voy 78~82 (2026-12-25 정산, 170,782,358원) — 미정산 없음, 2026년도 성과금 정산 종결</li><li>성과금 요청·정산 내역의 요청금액은 항차별 성과금 합계이며, 정산일은 시트의 지급 요청일 기준</li><li>Voy 83은 시트의 2026년 정산 범위(Voy 63~82)에 포함되지 않아 1장 집계·차트에서 제외하고 2장 이벤트 상세에만 표시</li><li>합계는 시트 합계 셀이 아닌 개별 항차 값을 재합산하여 산출(시트 합계 행의 SUM 범위 미갱신 대응)</li>
+        <li>기정산 내역: Voy 63~70 (2026-06-22 정산, 299,111,224원) / Voy 71·74~77 (2026-09-16 정산, 154,300,235원) / Voy 78~82 (2026-12-25 정산, 170,782,358원) — 미정산 없음, 2026년도 성과금 정산 종결</li><li>성과금 요청·정산 내역의 요청금액은 항차별 성과금 합계이며, 정산일은 시트의 지급 요청일 기준</li><li>연간 유류 단가·환율: 2026년 공급분의 단순 평균. 2026-09-22 공급분은 USD 단가·환율, 2026-12-04 공급분은 단가 전체가 시트에 미기재되어 해당 항목에서 제외</li><li>Voy 83은 시트의 2026년 정산 범위(Voy 63~82)에 포함되지 않아 1장 집계·차트에서 제외하고 2장 이벤트 상세에만 표시</li><li>합계는 시트 합계 셀이 아닌 개별 항차 값을 재합산하여 산출(시트 합계 행의 SUM 범위 미갱신 대응)</li>
       </ol>
-    </div>
+    </details>
   </section>
 
   <section class="page" id="page-details">
@@ -300,12 +319,12 @@ tr.foot-row.sum-grand td{color:var(--accent);border-top:2px solid var(--accent);
       </div>
     </div>
 
-    <div class="foot">
-      <strong>데이터 출처</strong>
+    <details class="foot">
+      <summary>데이터 출처<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
       <ol>
         <li>Megaline/Interex Megaline 내부 관리용 Google Sheets — <a href="https://docs.google.com/spreadsheets/d/1EtHLG6M5V5DbQOSeYUPsE0S4DcdtyFvp27-_cDxTtdg/edit" target="_blank" rel="noopener">MEGA PASSION 유류 소모량 분석 (Shipment Details 탭)</a></li>
       </ol>
-    </div>
+    </details>
   </section>
 
 </div>
@@ -414,6 +433,32 @@ const DATA = {"meta":{"baseline":173.7,"voy_range":"63~82","updated":"2026-12-30
   document.getElementById('kpiSettled').textContent = won(DATA.kpi.settled_sum);
   document.getElementById('kpiUnsettled').textContent = won(DATA.kpi.unsettled_sum);
   document.getElementById('kpiGrand').textContent = won(DATA.kpi.grand_total);
+
+  // ---- fuel price / fx ----
+  (function renderFuelInfo(){
+    var rows = DATA.supply_rows.filter(function(s){ return s.supply && s.supply.slice(0,4) === '2026'; });
+    var f2 = function(v){ return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+    var defs = [
+      { k:'unit_usd', label:'평균 유류 단가 (USD/톤)', fmt:function(v){ return '$' + f2(v); } },
+      { k:'unit_krw', label:'평균 유류 단가 (원/톤)', fmt:won },
+      { k:'fx', label:'평균 환율 (원/USD)', fmt:function(v){ return f2(v) + '원'; } }
+    ];
+    document.getElementById('fuelGrid').innerHTML = defs.map(function(d){
+      var a = rows.filter(function(s){ return s[d.k] !== null; });
+      var lo = a[0], hi = a[0], sum = 0, qty = 0, wsum = 0;
+      a.forEach(function(s){
+        if(s[d.k] < lo[d.k]) lo = s;
+        if(s[d.k] > hi[d.k]) hi = s;
+        sum += s[d.k]; qty += s.qty; wsum += s[d.k] * s.qty;
+      });
+      var tip = '대상 공급일: ' + a.map(function(s){ return s.supply.slice(5).replace('-','/'); }).join(', ') +
+        (d.k === 'fx' ? '' : ' · 공급량 가중평균: ' + d.fmt(wsum/qty));
+      return '<div class="kpi-card"><div class="label">' + d.label + ' <span class="has-tooltip" data-tip="' + tip + '">' + a.length + '건</span></div>' +
+        '<div class="value">' + d.fmt(sum/a.length) + '</div>' +
+        '<div class="mm"><div>최저 (' + lo.supply + ')<b>' + d.fmt(lo[d.k]) + '</b></div>' +
+        '<div>최고 (' + hi.supply + ')<b>' + d.fmt(hi[d.k]) + '</b></div></div></div>';
+    }).join('');
+  })();
 
   // ---- charts ----
   var completedFuel = DATA.fuel_rows.filter(function(f){ return f.voyage_fo !== null; });
